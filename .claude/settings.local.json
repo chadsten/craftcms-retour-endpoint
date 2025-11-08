@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__sequential-thinking__sequentialthinking",
+      "mcp__ide__getDiagnostics",
+      "Bash(git -C /c/Users/Chadsten/Documents/repos/craft-base/plugins/retour-endpoint status)",
+      "SlashCommand(/commit)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(cat:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

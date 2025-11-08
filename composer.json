@@ -1,0 +1,40 @@
+{
+  "name": "chadsten/craft-retour-endpoint",
+  "description": "A Craft CMS plugin that provides a public CSV endpoint for Retour redirect data",
+  "type": "craft-plugin",
+  "version": "1.0.0",
+  "keywords": [
+    "craft",
+    "cms",
+    "craftcms",
+    "craft-plugin",
+    "retour",
+    "redirects",
+    "csv",
+    "export"
+  ],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Chadsten",
+      "homepage": "https://github.com/chadsten"
+    }
+  ],
+  "require": {
+    "craftcms/cms": "^5.0.0",
+    "nystudio107/craft-retour": "^5.0.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "chadsten\\retourendpoint\\": "src/"
+    }
+  },
+  "extra": {
+    "name": "Retour Endpoint",
+    "handle": "retour-endpoint",
+    "hasCpSettings": true,
+    "hasCpSection": false,
+    "changelogUrl": "https://raw.githubusercontent.com/chadsten/craft-retour-endpoint/master/CHANGELOG.md",
+    "class": "chadsten\\retourendpoint\\Plugin"
+  }
+}

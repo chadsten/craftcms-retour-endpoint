@@ -1,0 +1,82 @@
+{% extends "_layouts/cp" %}
+{% import "_includes/forms" as forms %}
+
+{% set title = "Retour Endpoint Settings"|t('retour-endpoint') %}
+
+{% block content %}
+    <h2>{{ "CSV Export Settings"|t('retour-endpoint') }}</h2>
+
+    <p class="readable">
+        {{ "Configure the public CSV endpoint for Retour redirect data."|t('retour-endpoint') }}
+    </p>
+
+    <form method="post" accept-charset="UTF-8">
+        {{ csrfInput() }}
+        {{ actionInput('retour-endpoint/settings/save') }}
+
+        {{ forms.lightswitchField({
+            label: "Enable Public Endpoint"|t('retour-endpoint'),
+            instructions: "Enable the public CSV endpoint for all Retour redirects. When disabled, the endpoint will return a 404 error."|t('retour-endpoint'),
+            id: 'enabled',
+            name: 'settings[enabled]',
+            on: settings.enabled,
+        }) }}
+
+        <hr>
+
+        {% if exampleUrl %}
+            <div class="field">
+                <div class="heading">
+                    <label>{{ "Endpoint URL"|t('retour-endpoint') }}</label>
+                </div>
+                <div class="input">
+                    <code class="code" id="endpoint-url">{{ exampleUrl }}</code>
+                </div>
+                <button type="button" class="btn" id="copy-url-btn">{{ "Copy URL"|t('retour-endpoint') }}</button>
+            </div>
+        {% endif %}
+
+        <hr>
+
+        <h3>{{ "CSV Fields"|t('retour-endpoint') }}</h3>
+
+        <p class="readable">
+            {{ "Select which fields to include in the CSV export."|t('retour-endpoint') }}
+        </p>
+
+        {{ forms.checkboxSelectField({
+            label: "Fields to Export"|t('retour-endpoint'),
+            instructions: "Select at least one field to export."|t('retour-endpoint'),
+            id: 'fields',
+            name: 'settings[fields]',
+            options: availableFields,
+            values: settings.fields,
+            required: true,
+            errors: settings.getErrors('fields'),
+        }) }}
+
+        <hr>
+
+        <div class="buttons">
+            <button type="submit" class="btn submit">{{ "Save Settings"|t('retour-endpoint') }}</button>
+        </div>
+    </form>
+
+    <script>
+        document.getElementById('copy-url-btn').addEventListener('click', function() {
+            var urlText = document.getElementById('endpoint-url').textContent;
+            navigator.clipboard.writeText(urlText).then(function() {
+                var btn = document.getElementById('copy-url-btn');
+                var originalText = btn.textContent;
+                btn.textContent = '✓ {{ "Copied!"|t('retour-endpoint') }}';
+                btn.style.color = 'green';
+                setTimeout(function() {
+                    btn.textContent = originalText;
+                    btn.style.color = '';
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy URL: ', err);
+            });
+        });
+    </script>
+{% endblock %}
